@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Tools offers free online calculators and useful tools for everyone.">
+  <title>Smart Tools - Free Online Tools</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      color: #172554;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+    }
+
+    header p {
+      color: #bfdbfe;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .tool {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+
+    .tool h2 {
+      font-size: 19px;
+    }
+
+    .tool p {
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 9px;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    input {
+      border: 1px solid #cbd5e1;
+    }
+
+    button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    .result {
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>SMART TOOLS</h1>
+  <p>Your Everyday Tools, All in One Place</p>
+</header>
+
+<main class="container">
+
+  <input
+    class="search"
+    id="search"
+    placeholder="Search your tools..."
+    oninput="searchTools()"
+  >
+
+  <div class="tools" id="tools">
+
+    <section class="tool">
+      <h2>Percentage Calculator</h2>
+      <p>Calculate percentage of any number.</p>
+      <input id="percent" type="number" placeholder="Percentage">
+      <input id="number" type="number" placeholder="Total Number">
+      <button onclick="calculatePercentage()">Calculate</button>
+      <p class="result" id="percentResult"></p>
+    </section>
+
+    <section class="tool">
+      <h2>EMI Calculator</h2>
+      <p>Calculate your monthly loan EMI.</p>
+      <input id="loan" type="number" placeholder="Loan Amount ₹">
+      <input id="rate" type="number" step="any" placeholder="Interest Rate %">
+      <input id="months" type="number" placeholder="Months">
+      <button onclick="calculateEMI()">Calculate EMI</button>
+      <p class="result" id="emiResult"></p>
+    </section>
+
+    <section class="tool">
+      <h2>Word Counter</h2>
+      <p>Count words and characters in your text.</p>
+      <textarea id="words" rows="4" placeholder="Enter your text"
+        style="width:100%;padding:12px"></textarea>
+      <button onclick="countWords()">Count Words</button>
+      <p class="result" id="wordResult"></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  © 2026 Smart Tools. All Rights Reserved.
+</footer>
+
+<script>
+function calculatePercentage() {
+  const p = document.getElementById("percent").value;
+  const n = document.getElementById("number").value;
+
+  const out = document.getElementById("percentResult");
+
+  if (p === "" || n === "" ||
+      !Number.isFinite(Number(p)) ||
+      !Number.isFinite(Number(n))) {
+    out.textContent = "Please enter valid values.";
+    return;
+  }
+
+  out.textContent = "Result: " + (Number(p) * Number(n) / 100);
+}
+
+function calculateEMI() {
+  const P = Number(document.getElementById("loan").value);
+  const annual = Number(document.getElementById("rate").value);
+  const months = Number(document.getElementById("months").value);
+
+  const out = document.getElementById("emiResult");
+
+  if (P <= 0 || annual < 0 || months <= 0 ||
+      !Number.isFinite(P + annual + months) ||
+      !Number.isInteger(months) ||
+      ["loan", "rate", "months"].some(id =>
+        document.getElementById(id).value === "")) {
+    out.textContent = "Enter valid loan details.";
+    return;
+  }
+
+  const r = annual / 1200;
+
+  const emi = r === 0
+    ? P / months
+    : P * r * Math.pow(1+r, months) /
+      (Math.pow(1+r, months)-1);
+
+  out.textContent = "Monthly EMI: ₹" + emi.toFixed(2);
+}
+
+function countWords() {
+  const text = document.getElementById("words").value.trim();
+  const words = text ? text.split(/\s+/).length : 0;
+
+  document.getElementById("wordResult").textContent =
+    "Words: " + words +
+    " | Characters: " + document.getElementById("words").value.length;
+}
+
+function searchTools() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  document.querySelectorAll(".tool").forEach(tool => {
+    tool.style.display =
+      tool.innerText.toLowerCase().includes(query) ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
