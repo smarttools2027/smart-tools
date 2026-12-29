@@ -3,205 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<meta name="description"
-content="Smart Tools - Free online calculators, finance tools and everyday utilities.">
-
+<meta name="description" content="Smart Tools - Free online calculators, finance tools and everyday utilities.">
 <title>Smart Tools | Free Online Tools</title>
 
 <style>
 :root {
-  --bg: #f5f8ff;
-  --card: #ffffff;
-  --text: #172554;
-  --muted: #64748b;
-  --primary: #2563eb;
-  --border: #e2e8f0;
+  --bg:#f5f8ff;
+  --card:#fff;
+  --text:#172554;
+  --muted:#64748b;
+  --primary:#2563eb;
+  --border:#e2e8f0;
 }
-
 .dark {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f8fafc;
-  --muted: #cbd5e1;
-  --border: #334155;
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#f8fafc;
+  --muted:#cbd5e1;
+  --border:#334155;
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: .2s;
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
 }
-
 header {
-  background: #10264d;
-  color: white;
-  padding: 16px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  background:#10264d;
+  color:white;
+  padding:16px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: .5px;
-}
-
-nav {
-  display: flex;
-  gap: 22px;
-  align-items: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-nav button {
-  width: auto;
-  margin: 0;
-  padding: 9px 13px;
-}
-
+.logo {font-size:23px;font-weight:bold}
+nav {display:flex;gap:22px;align-items:center}
+nav a {color:white;text-decoration:none;font-size:14px}
+nav button {width:auto;margin:0;padding:9px 13px}
 .hero {
-  text-align: center;
-  padding: 65px 15px 45px;
-  background: linear-gradient(135deg,#10264d,#1d4ed8);
-  color: white;
+  text-align:center;
+  padding:65px 15px 45px;
+  background:linear-gradient(135deg,#10264d,#1d4ed8);
+  color:white;
 }
-
-.hero h1 {
-  font-size: clamp(30px,5vw,48px);
-  margin: 0 0 12px;
-}
-
-.hero p {
-  color: #dbeafe;
-  line-height: 1.6;
-}
-
+.hero h1 {font-size:clamp(30px,5vw,48px);margin:0 0 12px}
+.hero p {color:#dbeafe;line-height:1.6}
 .search {
-  width: min(90%, 520px);
-  padding: 16px;
-  margin-top: 20px;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
+  width:min(90%,520px);
+  padding:16px;
+  margin-top:20px;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
 }
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 35px 18px;
+.container {max-width:1100px;margin:auto;padding:35px 18px}
+.section-title {margin-bottom:20px}
+.categories,.tools {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
 }
-
-.section-title {
-  margin-bottom: 20px;
+.category,.tool {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  box-shadow:0 4px 14px #00000008;
 }
-
-.categories, .tools {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit,minmax(210px,1fr));
-  gap: 18px;
+.category {text-align:center;cursor:pointer}
+.category:hover,.tool:hover {
+  border-color:var(--primary);
+  transform:translateY(-2px);
+  transition:.2s;
 }
-
-.category, .tool {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 22px;
-  box-shadow: 0 4px 14px #00000008;
+.category .symbol {font-size:30px}
+.category h3,.tool h3 {margin-bottom:8px}
+.category p,.tool p {
+  color:var(--muted);
+  line-height:1.5;
+  font-size:14px;
 }
-
-.category {
-  text-align: center;
-  cursor: pointer;
+.tool input,.tool textarea,.tool select {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:var(--bg);
+  color:var(--text);
+  font-size:15px;
 }
-
-.category:hover, .tool:hover {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-  transition: .2s;
+.tool button,.main-btn {
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px;
+  border-radius:7px;
+  cursor:pointer;
+  width:100%;
+  font-size:15px;
+  margin-top:5px;
 }
-
-.category .symbol {
-  font-size: 30px;
-}
-
-.category h3, .tool h3 {
-  margin-bottom: 8px;
-}
-
-.category p, .tool p {
-  color: var(--muted);
-  line-height: 1.5;
-  font-size: 14px;
-}
-
-.tool input, .tool textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg);
-  color: var(--text);
-  font-size: 15px;
-}
-
-.tool button, .main-btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 12px;
-  border-radius: 7px;
-  cursor: pointer;
-  width: 100%;
-  font-size: 15px;
-}
-
+.tool button:hover,.main-btn:hover {opacity:.88}
 .result {
-  font-weight: bold;
-  overflow-wrap: anywhere;
-  color: var(--primary);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+  color:var(--primary);
+  line-height:1.6;
 }
-
+.calc-display {
+  font-size:24px!important;
+  text-align:right;
+  font-weight:bold;
+}
+.calc-buttons {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:8px;
+}
+.calc-buttons button {padding:14px 5px}
+.qr-image {
+  display:block;
+  max-width:200px;
+  width:100%;
+  margin:15px auto;
+  border-radius:8px;
+}
 footer {
-  text-align: center;
-  background: #10264d;
-  color: white;
-  padding: 28px 15px;
+  text-align:center;
+  background:#10264d;
+  color:white;
+  padding:28px 15px;
 }
-
 footer a {
-  color: #bfdbfe;
-  text-decoration: none;
-  margin: 0 8px;
+  color:#bfdbfe;
+  text-decoration:none;
+  margin:0 8px;
 }
-
 @media(max-width:600px) {
-  header {
-    padding: 15px;
-  }
-  nav {
-    gap: 10px;
-  }
-  nav a {
-    display: none;
-  }
-  .hero {
-    padding: 45px 12px;
-  }
+  header {padding:15px}
+  nav {gap:10px}
+  nav a {display:none}
+  .hero {padding:45px 12px}
 }
 </style>
 </head>
@@ -221,82 +167,226 @@ footer a {
 <section class="hero" id="home">
   <h1>All Your Tools. One Smart Place.</h1>
   <p>Free online calculators and useful tools for everyone.</p>
-  <input class="search"
-    id="search"
+  <input class="search" id="search"
     placeholder="🔍 Search your tools..."
     oninput="searchTools()">
 </section>
 
 <main class="container">
 
-  <section id="categories">
-    <h2 class="section-title">Explore Categories</h2>
+<section id="categories">
+  <h2 class="section-title">Explore Categories</h2>
+  <div class="categories">
 
-    <div class="categories">
-      <div class="category" onclick="filterCategory('math')">
-        <div class="symbol">🧮</div>
-        <h3>Calculators</h3>
-        <p>Quick mathematical calculations</p>
-      </div>
-
-      <div class="category" onclick="filterCategory('finance')">
-        <div class="symbol">💰</div>
-        <h3>Finance Tools</h3>
-        <p>EMI and financial calculations</p>
-      </div>
-
-      <div class="category" onclick="filterCategory('text')">
-        <div class="symbol">📝</div>
-        <h3>Text Tools</h3>
-        <p>Word and character counting</p>
-      </div>
+    <div class="category" onclick="filterCategory('math')">
+      <div class="symbol">🧮</div>
+      <h3>Calculators</h3>
+      <p>Mathematical calculations</p>
     </div>
-  </section>
 
-  <section id="tools" style="margin-top:45px">
-    <h2 class="section-title">Popular Free Tools</h2>
-
-    <div class="tools" id="toolList">
-
-      <div class="tool" data-category="math">
-        <h3>Percentage Calculator</h3>
-        <p>Calculate percentage of any number.</p>
-        <input id="percent" type="number"
-          placeholder="Enter percentage">
-        <input id="number" type="number"
-          placeholder="Enter total number">
-        <button onclick="calculatePercentage()">Calculate</button>
-        <p class="result" id="percentResult"></p>
-      </div>
-
-      <div class="tool" data-category="finance">
-        <h3>EMI Calculator</h3>
-        <p>Calculate your monthly loan EMI.</p>
-        <input id="loan" type="number"
-          placeholder="Loan Amount ₹">
-        <input id="rate" type="number" step="any"
-          placeholder="Annual Interest Rate %">
-        <input id="months" type="number"
-          placeholder="Duration in Months">
-        <button onclick="calculateEMI()">Calculate EMI</button>
-        <p class="result" id="emiResult"></p>
-      </div>
-
-      <div class="tool" data-category="text">
-        <h3>Word Counter</h3>
-        <p>Count words and characters in your text.</p>
-        <textarea id="words" rows="4"
-          placeholder="Enter your text"></textarea>
-        <button onclick="countWords()">Count Words</button>
-        <p class="result" id="wordResult"></p>
-      </div>
-
+    <div class="category" onclick="filterCategory('finance')">
+      <div class="symbol">💰</div>
+      <h3>Finance Tools</h3>
+      <p>EMI, GST, SIP and discounts</p>
     </div>
-    <p id="noResults" style="display:none">
-      No matching tools found.
-    </p>
-  </section>
 
+    <div class="category" onclick="filterCategory('text')">
+      <div class="symbol">📝</div>
+      <h3>Text Tools</h3>
+      <p>Word and character counting</p>
+    </div>
+
+    <div class="category" onclick="filterCategory('utility')">
+      <div class="symbol">🛠️</div>
+      <h3>Daily Utilities</h3>
+      <p>Converters, QR and password tools</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="tools" style="margin-top:45px">
+  <h2 class="section-title">Popular Free Tools</h2>
+
+  <button class="main-btn" onclick="showAllTools()"
+    style="max-width:180px;margin-bottom:18px">
+    Show All 11 Tools
+  </button>
+
+  <div class="tools" id="toolList">
+
+    <!-- 1. Percentage Calculator -->
+    <div class="tool" data-category="math">
+      <h3>Percentage Calculator</h3>
+      <p>Calculate percentage of any number.</p>
+      <input id="percent" type="number" placeholder="Enter percentage">
+      <input id="number" type="number" placeholder="Enter total number">
+      <button onclick="calculatePercentage()">Calculate</button>
+      <p class="result" id="percentResult"></p>
+    </div>
+
+    <!-- 2. EMI Calculator -->
+    <div class="tool" data-category="finance">
+      <h3>EMI Calculator</h3>
+      <p>Calculate your monthly loan EMI.</p>
+      <input id="loan" type="number" placeholder="Loan Amount ₹">
+      <input id="rate" type="number" step="any" placeholder="Annual Interest Rate %">
+      <input id="months" type="number" placeholder="Duration in Months">
+      <button onclick="calculateEMI()">Calculate EMI</button>
+      <p class="result" id="emiResult"></p>
+    </div>
+
+    <!-- 3. Word Counter -->
+    <div class="tool" data-category="text">
+      <h3>Word Counter</h3>
+      <p>Count words and characters in your text.</p>
+      <textarea id="words" rows="4" placeholder="Enter your text"></textarea>
+      <button onclick="countWords()">Count Words</button>
+      <p class="result" id="wordResult"></p>
+    </div>
+
+    <!-- 4. Scientific Calculator -->
+    <div class="tool" data-category="math">
+      <h3>Scientific Calculator</h3>
+      <p>Basic and scientific calculations.</p>
+      <input id="calcDisplay" class="calc-display" type="text"
+        placeholder="0" readonly>
+      <div class="calc-buttons">
+        <button onclick="calcClear()">AC</button>
+        <button onclick="calcDelete()">DEL</button>
+        <button onclick="calcAppend('(')">(</button>
+        <button onclick="calcAppend(')')">)</button>
+
+        <button onclick="calcAppend('sin(')">sin</button>
+        <button onclick="calcAppend('cos(')">cos</button>
+        <button onclick="calcAppend('tan(')">tan</button>
+        <button onclick="calcAppend('/')">÷</button>
+
+        <button onclick="calcAppend('7')">7</button>
+        <button onclick="calcAppend('8')">8</button>
+        <button onclick="calcAppend('9')">9</button>
+        <button onclick="calcAppend('*')">×</button>
+
+        <button onclick="calcAppend('4')">4</button>
+        <button onclick="calcAppend('5')">5</button>
+        <button onclick="calcAppend('6')">6</button>
+        <button onclick="calcAppend('-')">−</button>
+
+        <button onclick="calcAppend('1')">1</button>
+        <button onclick="calcAppend('2')">2</button>
+        <button onclick="calcAppend('3')">3</button>
+        <button onclick="calcAppend('+')">+</button>
+
+        <button onclick="calcAppend('0')">0</button>
+        <button onclick="calcAppend('.')">.</button>
+        <button onclick="calcAppend('sqrt(')">√</button>
+        <button onclick="calcAppend('^')">xʸ</button>
+
+        <button onclick="calcAppend('log(')">log</button>
+        <button onclick="calcAppend('ln(')">ln</button>
+        <button onclick="calcAppend('Math.PI')">π</button>
+        <button onclick="calculateScientific()">=</button>
+      </div>
+      <p class="result" id="calcResult"></p>
+      <p style="font-size:12px">Trigonometric functions use degrees.</p>
+    </div>
+
+    <!-- 5. Age Calculator -->
+    <div class="tool" data-category="math">
+      <h3>Age Calculator</h3>
+      <p>Calculate your age in years, months and days.</p>
+      <label for="birthDate">Enter your date of birth:</label>
+      <input id="birthDate" type="date">
+      <button onclick="calculateAge()">Calculate Age</button>
+      <p class="result" id="ageResult"></p>
+    </div>
+
+    <!-- 6. Unit Converter -->
+    <div class="tool" data-category="utility">
+      <h3>Unit Converter</h3>
+      <p>Convert length, weight and temperature.</p>
+      <select id="unitType" onchange="updateUnits()">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+      </select>
+      <input id="unitValue" type="number" placeholder="Enter value">
+      <select id="unitFrom"></select>
+      <select id="unitTo"></select>
+      <button onclick="convertUnit()">Convert</button>
+      <p class="result" id="unitResult"></p>
+    </div>
+
+    <!-- 7. GST Calculator -->
+    <div class="tool" data-category="finance">
+      <h3>GST Calculator</h3>
+      <p>Calculate GST amount and total price.</p>
+      <input id="gstAmount" type="number" placeholder="Enter amount ₹">
+      <select id="gstRate">
+        <option value="5">GST 5%</option>
+        <option value="12">GST 12%</option>
+        <option value="18" selected>GST 18%</option>
+        <option value="28">GST 28%</option>
+      </select>
+      <select id="gstMode">
+        <option value="add">Add GST to amount</option>
+        <option value="remove">Remove GST from inclusive amount</option>
+      </select>
+      <button onclick="calculateGST()">Calculate GST</button>
+      <p class="result" id="gstResult"></p>
+    </div>
+
+    <!-- 8. Discount Calculator -->
+    <div class="tool" data-category="finance">
+      <h3>Discount Calculator</h3>
+      <p>Find the final price after discount.</p>
+      <input id="originalPrice" type="number" placeholder="Original price ₹">
+      <input id="discountPercent" type="number" placeholder="Discount percentage">
+      <button onclick="calculateDiscount()">Calculate Discount</button>
+      <p class="result" id="discountResult"></p>
+    </div>
+
+    <!-- 9. SIP Calculator -->
+    <div class="tool" data-category="finance">
+      <h3>SIP Calculator</h3>
+      <p>Estimate the future value of monthly SIP investments.</p>
+      <input id="sipAmount" type="number" placeholder="Monthly investment ₹">
+      <input id="sipRate" type="number" step="any" placeholder="Expected annual return %">
+      <input id="sipYears" type="number" placeholder="Investment period in years">
+      <button onclick="calculateSIP()">Calculate SIP</button>
+      <p class="result" id="sipResult"></p>
+      <p style="font-size:12px">This is an estimate, not a guaranteed return.</p>
+    </div>
+
+    <!-- 10. QR Code Generator -->
+    <div class="tool" data-category="utility">
+      <h3>QR Code Generator</h3>
+      <p>Create a QR code for text or a website link.</p>
+      <textarea id="qrText" rows="3" placeholder="Enter text or website URL"></textarea>
+      <button onclick="generateQR()">Generate QR Code</button>
+      <div id="qrResult"></div>
+    </div>
+
+    <!-- 11. Password Generator -->
+    <div class="tool" data-category="utility">
+      <h3>Password Generator</h3>
+      <p>Generate a random password.</p>
+      <input id="passwordLength" type="number" min="8" max="64" value="16"
+        placeholder="Password length (8-64)">
+      <label><input id="includeNumbers" type="checkbox" checked> Include numbers</label><br>
+      <label><input id="includeSymbols" type="checkbox" checked> Include symbols</label><br>
+      <button onclick="generatePassword()">Generate Password</button>
+      <input id="passwordResult" type="text" readonly placeholder="Your password">
+      <button onclick="copyPassword()">Copy Password</button>
+      <p class="result" id="passwordMessage"></p>
+    </div>
+
+  </div>
+
+  <p id="noResults" style="display:none">
+    No matching tools found.
+  </p>
+</section>
 </main>
 
 <footer>
@@ -311,22 +401,21 @@ footer a {
 </footer>
 
 <script>
+// 1. Percentage Calculator
 function calculatePercentage() {
   const p = document.getElementById("percent").value;
   const n = document.getElementById("number").value;
   const out = document.getElementById("percentResult");
 
-  if (p === "" || n === "" ||
-      !Number.isFinite(Number(p)) ||
+  if (p === "" || n === "" || !Number.isFinite(Number(p)) ||
       !Number.isFinite(Number(n))) {
     out.textContent = "Please enter valid values.";
     return;
   }
-
-  out.textContent =
-    "Result: " + (Number(p) * Number(n) / 100);
+  out.textContent = "Result: " + (Number(p) * Number(n) / 100);
 }
 
+// 2. EMI Calculator
 function calculateEMI() {
   const P = Number(document.getElementById("loan").value);
   const annual = Number(document.getElementById("rate").value);
@@ -343,28 +432,343 @@ function calculateEMI() {
   }
 
   const r = annual / 1200;
-  const emi = r === 0
-    ? P / months
-    : P * r * Math.pow(1+r,months) /
-      (Math.pow(1+r,months)-1);
+  const emi = r === 0 ? P / months :
+    P * r * Math.pow(1+r,months) / (Math.pow(1+r,months)-1);
 
   out.textContent = "Monthly EMI: ₹" + emi.toFixed(2);
 }
 
+// 3. Word Counter
 function countWords() {
   const value = document.getElementById("words").value;
   const trimmed = value.trim();
   const count = trimmed ? trimmed.split(/\s+/).length : 0;
 
   document.getElementById("wordResult").textContent =
-    "Words: " + count +
-    " | Characters: " + value.length;
+    "Words: " + count + " | Characters: " + value.length;
 }
 
-function searchTools() {
-  const q = document.getElementById("search")
-    .value.toLowerCase();
+// 4. Scientific Calculator
+function calcAppend(value) {
+  document.getElementById("calcDisplay").value += value;
+}
+function calcClear() {
+  document.getElementById("calcDisplay").value = "";
+  document.getElementById("calcResult").textContent = "";
+}
+function calcDelete() {
+  const display = document.getElementById("calcDisplay");
+  display.value = display.value.slice(0,-1);
+}
+function calculateScientific() {
+  const display = document.getElementById("calcDisplay");
+  const out = document.getElementById("calcResult");
+  let expression = display.value;
 
+  if (!expression) {
+    out.textContent = "Enter a calculation first.";
+    return;
+  }
+
+  try {
+    expression = expression
+      .replace(/sin\(/g,"sin(")
+      .replace(/cos\(/g,"cos(")
+      .replace(/tan\(/g,"tan(")
+      .replace(/sqrt\(/g,"sqrt(")
+      .replace(/log\(/g,"log(")
+      .replace(/ln\(/g,"ln(")
+      .replace(/\^/g,"**")
+      .replace(/Math\.PI/g,"PI");
+
+    if (!/^[0-9+\-*/().,\sA-Za-z]*$/.test(expression) ||
+        /[A-Z]/.test(expression.replace(/PI/g,""))) {
+      throw new Error("Invalid expression");
+    }
+
+    const allowed = ["sin","cos","tan","sqrt","log","ln","PI"];
+    const names = expression.match(/[A-Za-z]+/g) || [];
+    if (names.some(name => !allowed.includes(name))) {
+      throw new Error("Invalid function");
+    }
+
+    const sin = x => Math.sin(x * Math.PI / 180);
+    const cos = x => Math.cos(x * Math.PI / 180);
+    const tan = x => Math.tan(x * Math.PI / 180);
+    const sqrt = x => Math.sqrt(x);
+    const log = x => Math.log10(x);
+    const ln = x => Math.log(x);
+    const PI = Math.PI;
+
+    const result = Function("sin","cos","tan","sqrt","log","ln","PI",
+      '"use strict"; return (' + expression + ');'
+    )(sin,cos,tan,sqrt,log,ln,PI);
+
+    if (!Number.isFinite(result)) throw new Error("Math error");
+    display.value = String(Number(result.toFixed(10)));
+    out.textContent = "Result: " + result;
+  } catch(error) {
+    out.textContent = "Invalid calculation. Please check your expression.";
+  }
+}
+
+// 5. Age Calculator
+function calculateAge() {
+  const value = document.getElementById("birthDate").value;
+  const out = document.getElementById("ageResult");
+
+  if (!value) {
+    out.textContent = "Please select your date of birth.";
+    return;
+  }
+
+  const birth = new Date(value + "T00:00:00");
+  const today = new Date();
+  today.setHours(0,0,0,0);
+
+  if (isNaN(birth.getTime()) || birth > today) {
+    out.textContent = "Please enter a valid past date.";
+    return;
+  }
+
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+  let days = today.getDate() - birth.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(today.getFullYear(),today.getMonth(),0).getDate();
+  }
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  out.textContent = `Your age: ${years} years, ${months} months and ${days} days.`;
+}
+
+// 6. Unit Converter
+const unitOptions = {
+  length: ["Meters","Kilometers","Centimeters","Miles","Feet","Inches"],
+  weight: ["Kilograms","Grams","Pounds","Ounces"],
+  temperature: ["Celsius","Fahrenheit","Kelvin"]
+};
+
+function updateUnits() {
+  const type = document.getElementById("unitType").value;
+  const from = document.getElementById("unitFrom");
+  const to = document.getElementById("unitTo");
+
+  from.innerHTML = "";
+  to.innerHTML = "";
+
+  unitOptions[type].forEach((unit,index) => {
+    from.add(new Option(unit,unit));
+    to.add(new Option(unit,unit));
+  });
+
+  if (to.options.length > 1) to.selectedIndex = 1;
+}
+
+function convertUnit() {
+  const type = document.getElementById("unitType").value;
+  const valueText = document.getElementById("unitValue").value;
+  const from = document.getElementById("unitFrom").value;
+  const to = document.getElementById("unitTo").value;
+  const out = document.getElementById("unitResult");
+
+  if (valueText === "" || !Number.isFinite(Number(valueText))) {
+    out.textContent = "Please enter a valid value.";
+    return;
+  }
+
+  const value = Number(valueText);
+  let result;
+
+  if (type === "length") {
+    const factors = {
+      Meters:1, Kilometers:1000, Centimeters:0.01,
+      Miles:1609.344, Feet:0.3048, Inches:0.0254
+    };
+    result = value * factors[from] / factors[to];
+  } else if (type === "weight") {
+    const factors = {
+      Kilograms:1, Grams:0.001, Pounds:0.45359237, Ounces:0.0283495
+    };
+    result = value * factors[from] / factors[to];
+  } else {
+    let celsius;
+    if (from === "Celsius") celsius = value;
+    if (from === "Fahrenheit") celsius = (value - 32) * 5/9;
+    if (from === "Kelvin") celsius = value - 273.15;
+
+    if (to === "Celsius") result = celsius;
+    if (to === "Fahrenheit") result = celsius * 9/5 + 32;
+    if (to === "Kelvin") result = celsius + 273.15;
+  }
+
+  out.textContent = `${value} ${from} = ${result.toFixed(4)} ${to}`;
+}
+
+// 7. GST Calculator
+function calculateGST() {
+  const amountText = document.getElementById("gstAmount").value;
+  const amount = Number(amountText);
+  const rate = Number(document.getElementById("gstRate").value);
+  const mode = document.getElementById("gstMode").value;
+  const out = document.getElementById("gstResult");
+
+  if (amountText === "" || !Number.isFinite(amount) || amount < 0) {
+    out.textContent = "Please enter a valid amount.";
+    return;
+  }
+
+  let gst, base, total;
+
+  if (mode === "add") {
+    base = amount;
+    gst = amount * rate / 100;
+    total = amount + gst;
+  } else {
+    total = amount;
+    base = amount * 100 / (100 + rate);
+    gst = total - base;
+  }
+
+  out.textContent =
+    `Base Amount: ₹${base.toFixed(2)} | GST: ₹${gst.toFixed(2)} | Total: ₹${total.toFixed(2)}`;
+}
+
+// 8. Discount Calculator
+function calculateDiscount() {
+  const priceText = document.getElementById("originalPrice").value;
+  const discountText = document.getElementById("discountPercent").value;
+  const price = Number(priceText);
+  const discount = Number(discountText);
+  const out = document.getElementById("discountResult");
+
+  if (priceText === "" || discountText === "" ||
+      !Number.isFinite(price) || !Number.isFinite(discount) ||
+      price < 0 || discount < 0 || discount > 100) {
+    out.textContent = "Enter a valid price and discount (0-100%).";
+    return;
+  }
+
+  const saved = price * discount / 100;
+  const finalPrice = price - saved;
+
+  out.textContent =
+    `You Save: ₹${saved.toFixed(2)} | Final Price: ₹${finalPrice.toFixed(2)}`;
+}
+
+// 9. SIP Calculator
+function calculateSIP() {
+  const amountText = document.getElementById("sipAmount").value;
+  const rateText = document.getElementById("sipRate").value;
+  const yearsText = document.getElementById("sipYears").value;
+
+  const amount = Number(amountText);
+  const annualRate = Number(rateText);
+  const years = Number(yearsText);
+  const out = document.getElementById("sipResult");
+
+  if (amountText === "" || rateText === "" || yearsText === "" ||
+      !Number.isFinite(amount + annualRate + years) ||
+      amount <= 0 || annualRate < 0 || years <= 0) {
+    out.textContent = "Please enter valid SIP details.";
+    return;
+  }
+
+  const months = years * 12;
+  const monthlyRate = annualRate / 1200;
+  const invested = amount * months;
+
+  const futureValue = monthlyRate === 0
+    ? invested
+    : amount * ((Math.pow(1+monthlyRate,months)-1) / monthlyRate) *
+      (1+monthlyRate);
+
+  const gains = futureValue - invested;
+
+  out.textContent =
+    `Invested: ₹${invested.toFixed(2)} | Estimated Returns: ₹${gains.toFixed(2)} | Total Value: ₹${futureValue.toFixed(2)}`;
+}
+
+// 10. QR Code Generator
+function generateQR() {
+  const text = document.getElementById("qrText").value.trim();
+  const out = document.getElementById("qrResult");
+
+  if (!text) {
+    out.textContent = "Please enter text or a website URL.";
+    return;
+  }
+
+  const image = document.createElement("img");
+  image.className = "qr-image";
+  image.alt = "Generated QR Code";
+  image.src = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+    encodeURIComponent(text);
+
+  out.innerHTML = "";
+  out.appendChild(image);
+
+  const note = document.createElement("p");
+  note.className = "result";
+  note.textContent = "Your QR code is ready. Long press the image to save it.";
+  out.appendChild(note);
+}
+
+// 11. Password Generator
+function generatePassword() {
+  const length = Number(document.getElementById("passwordLength").value);
+  const numbers = document.getElementById("includeNumbers").checked;
+  const symbols = document.getElementById("includeSymbols").checked;
+  const out = document.getElementById("passwordMessage");
+
+  if (!Number.isInteger(length) || length < 8 || length > 64) {
+    out.textContent = "Choose a password length between 8 and 64.";
+    return;
+  }
+
+  let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  if (numbers) chars += "0123456789";
+  if (symbols) chars += "!@#$%^&*()-_=+[]{}?";
+
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  let password = "";
+  for (let i = 0; i < length; i++) {
+    password += chars[random[i] % chars.length];
+  }
+
+  document.getElementById("passwordResult").value = password;
+  out.textContent = "Password generated.";
+}
+
+async function copyPassword() {
+  const password = document.getElementById("passwordResult").value;
+  const out = document.getElementById("passwordMessage");
+
+  if (!password) {
+    out.textContent = "Generate a password first.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(password);
+    out.textContent = "Password copied!";
+  } catch(error) {
+    const field = document.getElementById("passwordResult");
+    field.select();
+    out.textContent = "Select and copy the password manually.";
+  }
+}
+
+// Search all tools
+function searchTools() {
+  const q = document.getElementById("search").value.toLowerCase();
   let visible = 0;
 
   document.querySelectorAll(".tool").forEach(tool => {
@@ -377,6 +781,7 @@ function searchTools() {
     visible ? "none" : "block";
 }
 
+// Category filter
 function filterCategory(category) {
   document.getElementById("search").value = "";
   let visible = 0;
@@ -390,14 +795,25 @@ function filterCategory(category) {
   document.getElementById("noResults").style.display =
     visible ? "none" : "block";
 
-  document.getElementById("tools").scrollIntoView({
-    behavior: "smooth"
-  });
+  document.getElementById("tools").scrollIntoView({behavior:"smooth"});
 }
 
+// Show all tools
+function showAllTools() {
+  document.getElementById("search").value = "";
+  document.querySelectorAll(".tool").forEach(tool => {
+    tool.style.display = "";
+  });
+  document.getElementById("noResults").style.display = "none";
+}
+
+// Dark mode
 function toggleTheme() {
   document.body.classList.toggle("dark");
 }
+
+// Initialize converter dropdowns
+updateUnits();
 </script>
 
 </body>
